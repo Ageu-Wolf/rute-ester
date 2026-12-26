@@ -76,6 +76,8 @@ const mostra=()=>{const h=location.hash.slice(1);let v={mentorias:'ment',sobre:'
 const lm=linkhttps(C.linkMentoria);$('comprar').hidden=!lm;if(lm)$('comprar').href=lm;$('embreve').hidden=!!lm;$('preco').textContent=C.precoMentoria||(lm?'':'Em breve');
 $('contato').textContent=C.contato||'pelas redes sociais da Pastora Rute Ester';
 $('redes').innerHTML=Object.entries(C.redes||{}).filter(([,u])=>linkhttps(u)).map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
+const canal=(C.redes||{})['Canal do WhatsApp']||'',temCanal=/^https:\/\/(www\.)?whatsapp\.com\/channel\/[\w-]+/i.test(canal);
+$('bcanal').hidden=!temCanal;document.querySelectorAll('[data-canal]').forEach(a=>{a.hidden=!temCanal;if(temCanal)a.href=canal});
 $('f-c').innerHTML=temas.map(t=>`<option>${t}</option>`).join('');limpa();
 
 addEventListener('hashchange',()=>{mostra();scrollTo(0,0)});

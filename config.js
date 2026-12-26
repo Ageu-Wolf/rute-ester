@@ -7,5 +7,6 @@ window.SITE = {
   linkMentoria: '',
   precoMentoria: '',
   contato: '',
+  // Canal do WhatsApp: link no formato https://whatsapp.com/channel/...
   redes: { Instagram: '', YouTube: '', 'Canal do WhatsApp': '' }
 };
