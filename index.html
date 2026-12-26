@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Pastora Rute Ester</title>
+<meta name="description" content="Devocionais diários da Pastora Rute Ester para ler, ouvir e assistir.">
+<meta property="og:title" content="Pastora Rute Ester"><meta property="og:description" content="Um devocional por dia para ler, ouvir e assistir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f0d19);--ink:light-dark(#3b1230,#fbe9e2);--soft:light-dark(#7a4a68,#d3a9bd);--peach:light-dark(#ffd9c7,#3a1a2f);--wine:light-dark(#5b1a47,#ffc9b0);--on:light-dark(#fff,#3b1230);--line:light-dark(#ecc9bd,#5a3249);--sun:#ffce47}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.5vw,42px)}p{margin:0}
+.band{padding:clamp(32px,5vw,64px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+a{color:inherit}
+button,.btn{font:600 16px/1.2 Jost,system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:24px;border:1.5px solid var(--wine);background:none;color:var(--wine);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.main{background:var(--wine);color:var(--on)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{padding:10px max(5vw,18px)}nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+@media(max-width:600px){nav b{width:100%}}
+nav b{font:500 23px "Bodoni Moda",Georgia,serif;margin-right:auto}nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--sun)}
+</style>
+<nav><div class="in"><b>Pastora Rute Ester</b><a href="#inicio">Hoje</a><a href="#todos">Todos</a><a href="#mentorias">Mentorias</a><a href="#sobre">Sobre</a><a href="#favoritos">Favoritos</a><a href="#cadastro" id="navcad">Entrar</a><a href="#publicar" id="navpub" hidden>Publicar</a></div></nav>
+
+<main>
+<section id="v-hoje">
+<style>
+.hero{background:linear-gradient(#ffc7ae,#ffe3a8);color:#3b1230}.hero .g{max-width:1120px;margin:auto;padding:clamp(20px,4vw,52px) 0;width:min(90vw,100% - 36px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero img{display:block;width:100%;height:clamp(380px,46vw,520px);object-fit:cover;object-position:50% 8%;border-radius:20px}
+.hero h1{font-size:clamp(36px,5vw,52px);margin:8px 0 16px}.hero p{font-size:18px;max-width:34em}.hero .btn{margin-top:22px;background:#5b1a47;color:#fff;border-color:#5b1a47}
+@media(max-width:640px){.hero .g{grid-template-columns:minmax(0,1fr)}.hero img{order:-1;height:360px}}
+</style>
+<div class="hero"><div class="g"><div class="txt"><span id="hdata"></span><h1 id="htit"></h1><p id="hver"></p><a class="btn main" id="hler">Ler o devocional</a></div><img src="rute.jpg" alt="Pastora Rute Ester sorrindo, de vestido branco, diante de um painel de folhas e flores"></div></div>
+<div class="band" id="brec"><div class="in"><h2>Leituras recentes</h2><div class="lista" id="recentes"></div><a class="btn" href="#todos" style="margin-top:24px">Ver todos os devocionais</a></div></div>
+<style>.vinho{background:#5b1a47;color:#fff}.vinho .btn{border-color:#ffce47;background:#ffce47;color:#3b1230}.lado{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;align-items:center}.lado p{margin:12px 0 20px;max-width:56ch}</style>
+<div class="band vinho"><div class="in lado"><div><h2>Mentoria com a Pastora Rute Ester</h2><p>Aulas gravadas para fazer no seu tempo e encontros ao vivo para conversar, tirar dúvidas e orar em grupo.</p><a class="btn" href="#mentorias">Conhecer a mentoria</a></div>
+<svg viewBox="0 0 420 240" aria-hidden="true" style="width:100%;max-width:460px;margin:auto"><rect x="30" y="16" width="360" height="190" rx="16" fill="#3b1230"/><rect x="42" y="28" width="230" height="166" rx="8" fill="#ffc7ae"/><circle cx="157" cy="136" r="36" fill="#ffce47"/><path fill="#a33f67" d="M42 146c60-26 120 6 230-14v54a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z"/><circle cx="157" cy="106" r="28" fill="#fff"/><path fill="#5b1a47" d="M149 91l23 15-23 15z"/><g><rect x="284" y="28" width="94" height="49" rx="8" fill="#f3a08f"/><rect x="284" y="86" width="94" height="49" rx="8" fill="#ffe3a8"/><rect x="284" y="144" width="94" height="50" rx="8" fill="#d87384"/></g><g fill="#5b1a47"><circle cx="331" cy="47" r="10"/><path d="M311 77a20 16 0 0 1 40 0zM311 135a20 16 0 0 1 40 0zM311 194a20 16 0 0 1 40 0z"/><circle cx="331" cy="105" r="10"/><circle cx="331" cy="164" r="10"/></g><path fill="#ffce47" d="M6 206h408l-22 18H28z"/></svg></div></div>
+<div class="band" id="chama"><div class="in lado"><div><h2>Receba o devocional todo dia</h2><p style="margin-bottom:0">Com o cadastro gratuito, você recebe o aviso por e-mail e lê todos os anteriores.</p></div><div><a class="btn main" href="#cadastro">Fazer cadastro gratuito</a></div></div></div>
+</section>
+
+<section id="v-todos" class="band" hidden>
+<style>
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:18px}
+.item{display:block;padding:20px 0;border-bottom:1.5px solid var(--line);text-decoration:none}.item h3{font-size:25px;margin:4px 0 6px}.item:hover h3{text-decoration:underline}.item small,.meta{font-size:15px;color:var(--soft)}
+input,select,textarea{width:100%;font:16px/1.5 Jost,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:10px;padding:10px 12px;min-height:44px}
+#temas{margin-top:14px}#temas [aria-pressed=true]{background:var(--wine);color:var(--on)}
+</style>
+<div class="in"><h2 id="ttodos">Todos os devocionais</h2><input id="busca" type="search" placeholder="Buscar por palavra ou versículo" aria-label="Buscar devocionais" style="margin-top:18px;max-width:480px"><div class="row" id="temas"></div><div class="lista" id="todos"></div><p id="vazio" hidden style="margin-top:24px"></p></div>
+</section>
+
+<article id="v-ler" hidden>
+<style>
+.topo{background:var(--peach)}.topo .in,.corpo .in{max-width:720px}.topo h1{font-size:clamp(34px,6vw,50px);margin:8px 0 20px}
+blockquote{margin:0;font:italic 23px/1.4 Alegreya,Georgia,serif}blockquote+p{margin-top:8px;font-weight:700}
+#ltxt{font:calc(20px*var(--z,1))/1.6 Alegreya,Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<div class="topo band"><div class="in"><p class="meta" id="lmeta"></p><h1 id="ltit"></h1><blockquote id="lver"></blockquote><p id="lref"></p></div></div>
+<div class="band" id="porta" hidden><div class="in" style="max-width:720px"><h2>Este devocional é para quem se cadastrou</h2><p style="margin:12px 0 20px">O cadastro é gratuito e libera todos os devocionais anteriores. O de hoje fica sempre aberto.</p><div class="row"><a class="btn main" href="#cadastro">Fazer cadastro gratuito</a><a class="btn" href="#inicio">Ver o de hoje</a></div></div></div>
+<div class="corpo band" id="corpo"><div class="in">
+<style>.midia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:28px}.midia>div{background:var(--peach);border-radius:16px;padding:18px}.midia h3{font-size:22px}.midia p{font-size:15px;margin:6px 0 12px}.midia audio{width:100%}.midia iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:12px;display:block}</style>
+<div class="midia"><div><h3>Ouvir</h3><p id="aobs"></p><button id="voz">Ouvir agora</button><audio id="som" controls hidden></audio></div><div id="cvideo"><h3>Assistir</h3><div id="video"></div></div></div><div class="row" style="margin-bottom:24px"><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button><button id="fav"></button></div><img id="limg" alt="Arte do devocional" hidden style="display:block;width:100%;max-width:480px;margin:0 auto 28px;border-radius:14px"><div id="ltxt"></div><div class="row" style="margin-top:32px"><a class="btn main" id="zap" target="_blank" rel="noopener">Enviar no WhatsApp</a><button id="copiar">Copiar texto</button><button id="ledit" hidden>Editar</button></div></div></div>
+</article>
+
+<section id="v-pub" class="band" hidden>
+<style>
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}
+form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:4px;font-weight:700}.ck{display:flex;gap:12px;align-items:center;font-weight:400}.ck input{width:24px;height:24px;min-height:0;flex:none}button:disabled{opacity:.55;cursor:wait}textarea{resize:vertical}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.meu{padding:16px 0;border-bottom:1.5px solid var(--line)}.meu h3{font-size:21px;margin-bottom:4px}.meu .row{margin-top:8px}.meu button{font-size:15px;padding:8px 14px}
+#aviso{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#3b1230;color:#fff;padding:10px 16px;border-radius:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:5}#aviso button{color:#ffce47;border-color:#ffce47}
+</style>
+<div class="in duas"><div><h2 id="ftit">Novo devocional</h2><form id="form"><label>Título<input id="f-t" required maxlength="90"></label><div class="par"><label>Tema<select id="f-c"></select></label><label>Aparece no dia<input id="f-d" type="date" required></label></div><label>Versículo<textarea id="f-v" rows="2"></textarea></label><label>Referência<input id="f-r" placeholder="Salmo 23:1"></label><label>Reflexão<textarea id="f-x" rows="9" required></textarea></label><label>Foto ou arte<input id="f-i" type="file" accept="image/jpeg,image/png,image/webp"></label><label>Áudio<input id="f-a" type="file" accept="audio/*"></label><label>Link do vídeo no YouTube<input id="f-y" type="url" placeholder="https://youtu.be/..."></label><div class="row"><button class="main" id="salvar">Publicar</button><button type="button" id="cancelar" hidden>Cancelar edição</button></div></form></div>
+<div><h2>Seus devocionais</h2><div id="meus"></div></div></div>
+</section>
+<section id="v-ment" hidden>
+<style>.passos{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 32px}.passos li{border-top:4px solid var(--sun);padding-top:12px}.passos h3{font-size:23px;margin-bottom:6px}.preco{font:500 34px/1.1 "Bodoni Moda",Georgia,serif}</style>
+<div class="band vinho"><div class="in"><h1 style="font-size:clamp(34px,6vw,52px)">Mentoria com a Pastora Rute Ester</h1><p style="margin:14px 0 22px;max-width:54ch;font-size:19px">Um caminho para crescer na fé com acompanhamento: aulas gravadas, encontros ao vivo e um grupo que caminha junto.</p></div></div>
+<div class="band"><div class="in"><h2>O que você recebe</h2><ul class="passos"><li><h3>Aulas gravadas</h3><p>Assista quando puder e quantas vezes quiser.</p></li><li><h3>Encontros ao vivo</h3><p>Conversa, perguntas e oração por videochamada.</p></li><li><h3>Área de alunos</h3><p>Aulas, datas e links dos encontros em um só lugar.</p></li></ul></div></div>
+<div class="band" id="oferta" style="background:var(--peach)"><div class="in lado"><div><h2>Como participar</h2><ol style="padding-left:20px;margin:16px 0 0"><li>Faça a inscrição e pague por Pix, cartão ou boleto.</li><li>Receba o acesso por e-mail.</li><li>Entre na área de alunos e comece pela primeira aula.</li></ol></div><div><p class="preco" id="preco" style="margin:0 0 16px"></p><a class="btn main" id="comprar" target="_blank" rel="noopener">Quero participar</a><p id="embreve" style="margin:0">As inscrições ainda não abriram. Faça o cadastro gratuito para saber quando começar.</p></div></div></div>
+</section>
+<section id="v-sobre" class="band" hidden><div class="in lado"><div><h2>Pastora Rute Ester</h2><p>Este espaço reúne os devocionais diários e as mentorias da Pastora Rute Ester em um só lugar, para ler, ouvir e assistir quando você quiser.</p><div class="row" id="redes" style="margin-bottom:12px"></div><div class="row"><a class="btn main" href="#inicio">Devocional de hoje</a><a class="btn" href="#mentorias">Mentorias</a></div></div><img src="rute.jpg" alt="Pastora Rute Ester" style="width:100%;max-height:560px;object-fit:cover;object-position:50% 20%;border-radius:20px"></div></section>
+<section id="v-cad" class="band" hidden><div class="in">
+<div id="fora" class="duas"><div><h2>Cadastro gratuito</h2><p style="margin-top:12px">Leia todos os devocionais anteriores e escolha se quer receber avisos por e-mail.</p><form id="fcad"><label>Nome<input id="c-n" autocomplete="name" required maxlength="80"></label><label>E-mail<input id="c-e" type="email" autocomplete="email" required></label><label>Crie uma senha<input id="c-s" type="password" autocomplete="new-password" minlength="8" required></label><label class="ck"><input id="c-ok" type="checkbox" required><span>Li e aceito a <a href="#privacidade">política de privacidade</a>.</span></label><label class="ck"><input id="c-av" type="checkbox"><span>Quero receber os devocionais por e-mail.</span></label><button class="main">Fazer cadastro</button></form></div>
+<div><h2>Já tenho cadastro</h2><form id="fent"><label>E-mail<input id="l-e" type="email" autocomplete="email" required></label><label>Senha<input id="l-s" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">Entrar</button><button type="button" id="esqueci">Esqueci a senha</button></div></form></div></div>
+<div id="cok" hidden style="max-width:560px"><h2 id="coi"></h2><p class="meta" id="cmail" style="margin:10px 0 20px"></p><label class="ck" id="cavl"><input id="cav" type="checkbox"><span>Receber os devocionais por e-mail</span></label><div class="row" style="margin-top:20px"><a class="btn main" href="#todos">Ver devocionais</a><button id="troca">Criar ou trocar senha</button><button id="sair">Sair</button></div><form id="fnova" hidden><label>Nova senha<input id="n-s" type="password" autocomplete="new-password" minlength="8" required></label><button class="main">Salvar senha</button></form><p style="margin-top:32px"><button id="apaga">Apagar minha conta</button></p></div></div></section>
+<section id="v-priv" class="band" hidden><div class="in" style="max-width:720px"><h2>Política de privacidade</h2><p style="margin-top:20px"><b>O que pedimos:</b> nome, e-mail e uma senha, guardada de forma protegida.</p><p style="margin-top:12px"><b>Para quê:</b> liberar os devocionais anteriores e, se você aceitar, enviar avisos por e-mail.</p><p style="margin-top:12px"><b>Com quem compartilhamos:</b> só com os serviços que fazem o site e os e-mails funcionarem. Os cadastros ficam no Supabase, em servidores nos Estados Unidos. Os vídeos são exibidos pelo YouTube. Os dados não são vendidos. O pagamento da mentoria é feito na plataforma de vendas, que tem a própria política.</p><p style="margin-top:12px"><b>Seus direitos:</b> pedir uma cópia e corrigir seus dados, deixar de receber os e-mails e apagar a conta em “Minha conta”, quando quiser.</p><p style="margin-top:12px"><b>Contato:</b> <span id="contato"></span>.</p></div></section>
+</main>
+<footer class="band" style="background:var(--peach)"><div class="in"><h3 style="font-size:26px">Pastora Rute Ester</h3><p style="margin-top:8px">Um texto para ler com calma, a qualquer hora.</p><p style="margin-top:12px"><a href="#privacidade">Política de privacidade</a></p></div></footer>
+<div id="aviso" role="status" hidden></div>
+
+<script src="supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
