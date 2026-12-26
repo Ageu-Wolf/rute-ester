@@ -36,13 +36,14 @@ const conta=async s=>{user=s?.user||null;leitor=null;autora=false;
  }catch(e){console.error(e)}
  await carrega()};
 
+const arq={'Fé':'fe','Família':'familia','Gratidão':'gratidao','Descanso':'descanso','Amizade':'amizade','Oração':'oracao','Esperança':'esperanca'},capa=p=>linkhttps(p.i)||`img/${arq[p.c]||'ler'}.svg`;
 const vis=()=>posts.filter(p=>p.d<=hoje());
-const item=p=>{const l=(p.x||'').split('\n')[0];return`<a class="item" href="#d-${esc(p.id)}"><small>${esc(p.c)}, ${fmt(p.d)}</small><h3>${esc(p.t)}</h3><p>${p.x?esc(l.slice(0,120))+(l.length>120?'…':''):'Faça o cadastro gratuito para ler.'}</p></a>`};
+const item=p=>{const l=(p.x||'').split('\n')[0];return`<a class="item" href="#d-${esc(p.id)}"><img src="${esc(capa(p))}" alt="" loading="lazy"><div><small>${esc(p.c)}, ${fmt(p.d)}</small><h3>${esc(p.t)}</h3><p>${p.x?esc(l.slice(0,120))+(l.length>120?'…':''):'Faça o cadastro gratuito para ler.'}</p></div></a>`};
 const lista=()=>{const so=location.hash==='#favoritos',q=$('busca').value.trim().toLowerCase();
  const r=vis().filter(p=>(!so||favs.includes(p.id))&&(!tema||p.c===tema)&&(!q||[p.t,p.x,p.v,p.r].join(' ').toLowerCase().includes(q)));
- $('ttodos').textContent=so?'Seus favoritos':'Todos os devocionais';$('todos').innerHTML=r.map(item).join('');
- $('vazio').hidden=!!r.length;$('vazio').textContent=falha?'Não foi possível carregar os devocionais. Atualize a página.':!pronto?'Carregando…':!vis().length?'O primeiro devocional chega em breve.':so&&!favs.length?'Você ainda não guardou nenhum. Abra um devocional e toque em “Guardar”.':'Nada encontrado. Tente outra palavra ou outro tema.';
- $('temas').innerHTML=['',...temas].map(t=>`<button data-t="${t}" aria-pressed="${t===tema}">${t||'Todos'}</button>`).join('')};
+ $('ttodos').textContent=so?'Seus favoritos':'Todos os devocionais';$('itens').innerHTML=r.map(item).join('');
+ $('vazio').hidden=!!r.length;$('vazio').textContent=falha?'Não foi possível carregar os devocionais. Atualize a página.':!pronto?'Carregando…':!vis().length?'O primeiro devocional chega em breve. Enquanto isso, conheça os temas.':so&&!favs.length?'Você ainda não guardou nenhum. Abra um devocional e toque em “Guardar”.':'Nada encontrado. Tente outra palavra ou outro tema.';
+ $('tvazio').hidden=!!vis().length;$('busca').hidden=$('temas').hidden=!vis().length;$('temas').innerHTML=['',...temas].map(t=>`<button data-t="${t}" aria-pressed="${t===tema}">${t||'Todos'}</button>`).join('')};
 const linkhttps=u=>/^https:\/\//i.test(u||'')?u:'';
 const idyt=u=>{try{const l=new URL(u),h=l.hostname.replace(/^(www|m)\./,'');const i=h==='youtu.be'?l.pathname.slice(1):h==='youtube.com'?(l.searchParams.get('v')||l.pathname.split('/')[2]):'';return/^[\w-]{11}$/.test(i||'')?i:''}catch{return''}};
 const cala=()=>{try{speechSynthesis.cancel()}catch{}$('voz').textContent='Ouvir agora'};
@@ -55,7 +56,7 @@ const ler=()=>{const p=atual;$('lmeta').textContent=p.c+', '+fmt(p.d);$('ltit').
 const midia=p=>{cala();const a=linkhttps(p.a),y=idyt(p.y),i=linkhttps(p.i);
  $('som').hidden=!a;$('voz').hidden=!!a;if(a)$('som').src=a;else $('som').removeAttribute('src');$('aobs').textContent=a?'':'Leitura automática do celular ou computador.';
  $('cvideo').hidden=!y;$('video').innerHTML=y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="Vídeo do devocional" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:'';
- $('limg').hidden=!i;if(i)$('limg').src=i};
+ $('limg').hidden=false;$('limg').src=capa(p);$('limg').className=i?'':'gen';$('limg').alt=i?'Arte do devocional':''};
 const limpa=()=>{ed=null;$('form').reset();$('f-d').value=hoje();$('ftit').textContent='Novo devocional';$('salvar').textContent='Publicar';$('cancelar').hidden=true};
 const edita=p=>{ed=p.id;$('form').reset();$('f-t').value=p.t;$('f-c').value=p.c;$('f-d').value=p.d;$('f-v').value=p.v;$('f-r').value=p.r;$('f-x').value=p.x;$('f-y').value=p.y||'';$('ftit').textContent='Editar devocional';$('salvar').textContent='Salvar alterações';$('cancelar').hidden=false};
 const meus=()=>{$('meus').innerHTML=posts.map(p=>`<div class="meu"><h3>${esc(p.t)}</h3><span class="meta">${p.d>hoje()?'Agendado para':'Publicado em'} ${fmt(p.d)}</span><div class="row"><button data-e="${esc(p.id)}">Editar</button><button data-a="${esc(p.id)}">Apagar</button><button data-z="${esc(p.id)}">Copiar para o WhatsApp</button></div></div>`).join('')||'<p style="margin-top:20px">Nenhum texto ainda. Escreva o primeiro.</p>'};
@@ -66,8 +67,8 @@ const mostra=()=>{const h=location.hash.slice(1);let v={mentorias:'ment',sobre:'
  if(h==='todos'||h==='favoritos')v='todos';else if(h==='publicar')v=autora?'pub':'cad';
  else if(h.startsWith('d-')){atual=posts.find(p=>p.id===h.slice(2));if(atual)v='ler'}
  for(const s of['hoje','todos','ler','pub','ment','sobre','cad','priv'])$('v-'+s).hidden=s!==v;
- $('navpub').hidden=!autora;$('navcad').textContent=user?'Minha conta':'Entrar';$('chama').hidden=!!user;
- document.querySelectorAll('nav a').forEach(a=>a.hash===(v==='hoje'?'#inicio':location.hash)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('navpub').hidden=!autora;$('navcad').textContent=user?'Minha conta':'Entrar';$('tabcad').textContent=user?'Conta':'Entrar';$('chama').hidden=!!user;
+ document.querySelectorAll('nav a,.tabs a').forEach(a=>a.hash===(v==='hoje'?'#inicio':location.hash)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  cala();$('som').pause();if(v!=='ler')$('video').innerHTML='';
  if(v==='hoje'){const[p,...r]=vis();$('hler').hidden=!p;$('hdata').textContent=p?fmt(p.d):'';$('htit').textContent=p?p.t:falha?'Não foi possível carregar':pronto?'O primeiro devocional vem aí':'Devocional do dia';$('hver').textContent=p?(p.v?`“${p.v}” ${p.r}`:''):falha?'Confira a internet e atualize a página.':pronto?'Volte em breve para ler, ouvir e assistir.':'Carregando…';if(p)$('hler').href='#d-'+p.id;$('brec').hidden=!r.length;$('recentes').innerHTML=r.slice(0,4).map(item).join('')}
  if(v==='todos')lista();if(v==='ler'){ler();midia(atual)}if(v==='pub')meus();if(v==='cad')cads()};
@@ -80,6 +81,7 @@ const canal=(C.redes||{})['Canal do WhatsApp']||'',temCanal=/^https:\/\/(www\.)?
 $('bcanal').hidden=!temCanal;document.querySelectorAll('[data-canal]').forEach(a=>{a.hidden=!temCanal;if(temCanal)a.href=canal});
 $('f-c').innerHTML=temas.map(t=>`<option>${t}</option>`).join('');limpa();
 
+document.querySelectorAll('[data-temas]').forEach(d=>{d.innerHTML=temas.map(t=>`<button data-t="${t}"><img src="img/${arq[t]}.svg" alt="" loading="lazy"><span>${t}</span></button>`).join('');d.onclick=e=>{const b=e.target.closest('button');if(!b)return;tema=b.dataset.t;$('busca').value='';if(location.hash==='#todos'){lista();scrollTo(0,0)}else location.hash='todos'}});
 addEventListener('hashchange',()=>{mostra();scrollTo(0,0)});
 $('busca').oninput=lista;$('temas').onclick=e=>{const b=e.target.closest('button');if(b){tema=b.dataset.t;lista()}};
 $('mais').onclick=()=>{z=Math.min(1.6,z+.15);guarda('re-letra',z);ler()};$('menos').onclick=()=>{z=Math.max(.85,z-.15);guarda('re-letra',z);ler()};
