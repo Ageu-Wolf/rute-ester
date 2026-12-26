@@ -57,8 +57,17 @@ const midia=p=>{cala();const a=linkhttps(p.a),y=idyt(p.y),i=linkhttps(p.i);
  $('som').hidden=!a;$('voz').hidden=!!a;if(a)$('som').src=a;else $('som').removeAttribute('src');$('aobs').textContent=a?'':'Leitura automática do celular ou computador.';
  $('cvideo').hidden=!y;$('video').innerHTML=y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="Vídeo do devocional" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`:'';
  $('limg').hidden=false;$('limg').src=capa(p);$('limg').className=i?'':'gen';$('limg').alt=i?'Arte do devocional':''};
-const limpa=()=>{ed=null;$('form').reset();$('f-d').value=hoje();$('ftit').textContent='Novo devocional';$('salvar').textContent='Publicar';$('cancelar').hidden=true};
-const edita=p=>{ed=p.id;$('form').reset();$('f-t').value=p.t;$('f-c').value=p.c;$('f-d').value=p.d;$('f-v').value=p.v;$('f-r').value=p.r;$('f-x').value=p.x;$('f-y').value=p.y||'';$('ftit').textContent='Editar devocional';$('salvar').textContent='Salvar alterações';$('cancelar').hidden=false};
+let auto='',achado=null,vez=0,relogio;
+const recado=(m,b)=>{$('f-m').textContent=m;$('f-u').hidden=!b};
+const usa=()=>{$('f-v').value=auto=achado.texto;recado('Versículo preenchido. Você pode ajustar o texto.')};
+const versiculo=async()=>{const n=++vez,q=$('f-r').value;achado=null;if(!q.trim())return recado('');
+ try{const x=await Biblia.busca(q,$('f-b').value);if(n!==vez)return;if(!x)return recado('Escreva livro, capítulo e versículo, como Josué 1:9.');
+  achado=x;if(document.activeElement!==$('f-r'))$('f-r').value=x.ref;const v=$('f-v').value.trim();
+  if(!v||v===auto)usa();else if(v===x.texto)recado('');else recado('O versículo já tem um texto seu.',true)
+ }catch(e){if(n===vez)recado(e.aviso||'Não consegui buscar agora. Você pode escrever o versículo.')}};
+const zera=()=>{vez++;clearTimeout(relogio);auto='';achado=null;recado('');$('f-b').value=le('re-biblia','bpm')==='blivre'?'blivre':'bpm'};
+const limpa=()=>{ed=null;$('form').reset();zera();$('f-d').value=hoje();$('ftit').textContent='Novo devocional';$('salvar').textContent='Publicar';$('cancelar').hidden=true};
+const edita=p=>{ed=p.id;$('form').reset();zera();$('f-t').value=p.t;$('f-c').value=p.c;$('f-d').value=p.d;$('f-v').value=p.v;$('f-r').value=p.r;$('f-x').value=p.x;$('f-y').value=p.y||'';$('ftit').textContent='Editar devocional';$('salvar').textContent='Salvar alterações';$('cancelar').hidden=false};
 const meus=()=>{$('meus').innerHTML=posts.map(p=>`<div class="meu"><h3>${esc(p.t)}</h3><span class="meta">${p.d>hoje()?'Agendado para':'Publicado em'} ${fmt(p.d)}</span><div class="row"><button data-e="${esc(p.id)}">Editar</button><button data-a="${esc(p.id)}">Apagar</button><button data-z="${esc(p.id)}">Copiar para o WhatsApp</button></div></div>`).join('')||'<p style="margin-top:20px">Nenhum texto ainda. Escreva o primeiro.</p>'};
 const cads=()=>{$('fora').hidden=!!user;$('cok').hidden=!user;$('fnova').hidden=!user||!novaSenha;
  if(user){$('coi').textContent='Que bom ter você aqui'+(leitor?.nome?', '+leitor.nome.split(' ')[0]:'')+'!';$('cmail').textContent=user.email;$('cav').checked=!!leitor?.aceita_email;$('cavl').hidden=!leitor}};
@@ -88,6 +97,8 @@ $('mais').onclick=()=>{z=Math.min(1.6,z+.15);guarda('re-letra',z);ler()};$('meno
 $('fav').onclick=()=>{favs=favs.includes(atual.id)?favs.filter(i=>i!==atual.id):[...favs,atual.id];guarda('re-favs',favs);ler()};
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(texto(atual));aviso('Texto copiado.')}catch{aviso('Não deu para copiar. Selecione o texto e copie.')}};
 $('voz').onclick=()=>{try{if(speechSynthesis.speaking)return cala();const u=new SpeechSynthesisUtterance(texto(atual));u.lang='pt-BR';u.rate=.95;u.onend=u.onerror=()=>$('voz').textContent='Ouvir agora';speechSynthesis.speak(u);$('voz').textContent='Parar'}catch{$('aobs').textContent='Este navegador não tem leitura em voz alta.'}};
+$('f-r').oninput=()=>{vez++;clearTimeout(relogio);relogio=setTimeout(versiculo,600)};$('f-r').onchange=()=>{clearTimeout(relogio);versiculo()};
+$('f-b').onchange=()=>{guarda('re-biblia',$('f-b').value);versiculo()};$('f-u').onclick=usa;
 $('ledit').onclick=()=>{edita(atual);location.hash='publicar'};$('cancelar').onclick=limpa;
 
 // Conta
